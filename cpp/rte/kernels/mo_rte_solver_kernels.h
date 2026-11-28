@@ -963,8 +963,8 @@ void lw_solver_noscat_GaussQuad(int ncol, int nlay, int ngpt, bool top_at_1, int
     //   do ilev = 1, nlay+1
     //     do icol = 1, ncol
     TIMED_KERNEL(FLATTEN_MD_KERNEL3(ncol, nlay+1, ngpt, icol, ilev, igpt,
-      flux_up(icol,ilev,ngpt) += radn_up(icol,ilev,ngpt);
-      flux_dn(icol,ilev,ngpt) += radn_dn(icol,ilev,ngpt);
+      flux_up(icol,ilev,igpt) += radn_up(icol,ilev,igpt);
+      flux_dn(icol,ilev,igpt) += radn_dn(icol,ilev,igpt);
     ));
 
   } // imu
